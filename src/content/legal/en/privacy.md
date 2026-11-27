@@ -1,6 +1,6 @@
 ---
 title: Privacy
-updated: "2026-11-12"
+updated: "2026-11-27"
 seo:
   description: How the contact form data and the anonymous visit statistics on the portfolio of Francisco José Bas Guil are handled. No cookies.
 ---
@@ -17,7 +17,7 @@ I also count visits anonymously: see “Visit statistics”.
 
 ## Who handles the form
 
-The form is handled by Netlify, the service that hosts this website. Messages are stored in my Netlify account until I delete them.
+The form is processed by Cloudflare, the service that hosts this website, and the message reaches me by email through Resend, an email delivery service. Resend keeps a copy for 30 days on servers in the United States. I keep it in my inbox until I delete it.
 
 ## How long I keep it
 

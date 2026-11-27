@@ -1,6 +1,6 @@
 ---
 title: Privacidad
-updated: "2026-11-12"
+updated: "2026-11-27"
 seo:
   description: Cómo se tratan los datos del formulario de contacto y las estadísticas de visitas del portfolio de Francisco José Bas Guil. Sin cookies.
 ---
@@ -17,7 +17,7 @@ Además, cuento las visitas de forma anónima: lo explico en «Estadísticas de 
 
 ## Quién gestiona el formulario
 
-El formulario lo gestiona Netlify, el servicio que aloja esta web. Los mensajes se guardan en mi cuenta de Netlify hasta que los borro.
+El formulario lo procesa Cloudflare, el servicio que aloja esta web, y el mensaje me llega por email a través de Resend, un servicio de envío de correo. Resend guarda una copia 30 días en servidores de Estados Unidos. En mi correo lo guardo hasta que lo borro.
 
 ## Cuánto tiempo los guardo
 
