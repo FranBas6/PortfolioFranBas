@@ -12,7 +12,9 @@ import {
   xDefaultLang,
 } from './src/i18n/routes.ts';
 
-const SITE = 'https://franbasguil.netlify.app';
+// The site's address: the only place it is written. Sitemap, canonical URLs,
+// hreflang alternates, JSON-LD and robots.txt all derive from it.
+const SITE = 'https://franbasguil.pages.dev';
 const root = fileURLToPath(new URL('.', import.meta.url));
 
 /**
@@ -52,7 +54,7 @@ export default defineConfig({
   // and the text next to it ("Idiomas:Español"). Keep the classic behaviour.
   compressHTML: true,
   // No inline <style> or <script>: everything is an external, hashed file, so
-  // netlify.toml can send a strict Content-Security-Policy without 'unsafe-inline'.
+  // public/_headers can send a strict Content-Security-Policy without 'unsafe-inline'.
   build: {
     inlineStylesheets: 'never',
   },
@@ -61,7 +63,7 @@ export default defineConfig({
     locales: [...languages],
     defaultLocale: xDefaultLang,
     routing: {
-      // Both languages live under a prefix; `/` is handled by netlify.toml.
+      // Both languages live under a prefix; `/` is redirected by functions/index.js.
       prefixDefaultLocale: true,
       redirectToDefaultLocale: false,
     },
