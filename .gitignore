@@ -8,7 +8,6 @@ design-refs/
 node_modules/
 dist/
 .astro/
-.netlify/
 
 # Environment
 .env

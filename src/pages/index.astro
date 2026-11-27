@@ -1,8 +1,8 @@
 ---
 /*
- * Fallback for `/`. On Netlify the root is redirected by language in
- * netlify.toml before this page is reached; it shows locally with
- * `npm run dev` and if the redirect ever fails. Not indexed.
+ * Fallback for `/`. In production the root is redirected by language by
+ * functions/index.js before this page is reached; it shows locally with
+ * `npm run dev` and if the function ever fails (Pages "fail open"). Not indexed.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/ui/Icon.astro';

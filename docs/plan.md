@@ -617,3 +617,8 @@ Ideas para más adelante: logo de cada proyecto en su tarjeta y en su página; e
 - **Formulario:** Pages Function propia (`/api/contact`) que envía el mensaje por Resend y redirige a las páginas de gracias de siempre. Elegida frente a Web3Forms (envío directo a un tercero: hay que abrir `form-action`, y su antispam recomendado es un captcha con script) y Formspree (sin página de gracias propia en el plan gratis). La CSP no cambia. La página de privacidad lo explica.
 - **Dirección:** `https://franbasguil.pages.dev`, escrita solo en `astro.config.mjs`; `robots.txt` pasa a generarse a partir de ella. Más adelante habrá dominio propio.
 - `netlify.toml` y el proyecto de Netlify se mantienen hasta verificar el sitio en Cloudflare.
+
+### 2026-11-27 · Netlify cerrado
+
+- Con el sitio verificado en Cloudflare Pages (cabeceras, redirección de `/`, 404, formulario con un envío real, Lighthouse 100), se cierra Netlify sin redirigir la dirección antigua: se quita `netlify.toml` y Fran borra el proyecto en Netlify.
+- Search Console: nueva propiedad `https://franbasguil.pages.dev/` verificada con el mismo archivo HTML (la redirección que hace Pages al quitar `.html` no afecta) y sitemap enviado.

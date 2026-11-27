@@ -1,4 +1,4 @@
-# Cloudflare Pages: security and cache headers (same as netlify.toml).
+# Cloudflare Pages: security and cache headers.
 #
 # Strict CSP: every script and stylesheet is an external file from this site
 # (astro.config.mjs disables inlining). Images may be data: URIs (the form's

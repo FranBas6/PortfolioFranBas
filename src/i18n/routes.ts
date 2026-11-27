@@ -43,7 +43,7 @@ export const projectPath = (lang: Lang, slug: string) =>
 
 export const privacyPath = (lang: Lang) => `/${lang}/${segments.privacy[lang]}/`;
 
-/** Page Netlify Forms sends people to after the contact form. Not indexed. */
+/** Page the contact form function sends people to after sending. Not indexed. */
 export const thanksPath = (lang: Lang) => `/${lang}/${segments.thanks[lang]}/`;
 
 /** Alternate URLs of one page, keyed by language. */

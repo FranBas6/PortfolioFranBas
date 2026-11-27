@@ -65,7 +65,7 @@ if (!site) throw new Error(`Missing src/content/site/${lang}.yaml`);
     <!--
       Cookieless visit statistics (GoatCounter). The script is served from this
       site, so script-src stays 'self'; the endpoint is allowed in connect-src
-      (netlify.toml). Localhost is ignored by the script itself.
+      (public/_headers). Localhost is ignored by the script itself.
     -->
     <script
       is:inline

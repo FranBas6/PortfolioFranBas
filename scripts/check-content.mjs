@@ -7,7 +7,7 @@
 //   4. Lengths: warns about texts over their limit (scripts/content-limits.mjs).
 //   5. Forbidden terms from .private/forbidden-terms.txt: reports file and
 //      line only, never the term. Skipped with a warning if the list is
-//      missing (e.g. on Netlify), unless --strict is passed.
+//      missing (e.g. on Cloudflare Pages), unless --strict is passed.
 //
 // Usage:
 //   node scripts/check-content.mjs                 errors fail, warnings print
@@ -244,7 +244,6 @@ const SCAN_ROOTS = [
   'README.md',
   'package.json',
   'astro.config.mjs',
-  'netlify.toml',
   'functions',
   'tsconfig.json',
   '.gitignore',
