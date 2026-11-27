@@ -22,3 +22,7 @@ dist/
 
 # Logs
 npm-debug.log*
+
+# Cloudflare: local secrets and Wrangler's state
+.dev.vars*
+.wrangler/

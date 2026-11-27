@@ -1,6 +1,8 @@
 ---
 /*
- * Contact form handled by Netlify Forms (no backend of our own).
+ * Contact form. It posts to /api/contact (a Cloudflare Pages Function,
+ * src/server/contact.mjs), which emails the message and redirects to the
+ * thank-you page of the language.
  *
  * Validation works without JavaScript: the browser checks `required` and
  * `type="email"`, and :user-invalid shows the error only after the person has
@@ -10,7 +12,7 @@
  * The small script only adds the "Enviando…" state.
  */
 import Icon from './Icon.astro';
-import { privacyPath, thanksPath, type Lang } from '../../i18n/routes';
+import { privacyPath, type Lang } from '../../i18n/routes';
 import { useTranslations } from '../../i18n/utils';
 
 interface Props {
@@ -19,20 +21,16 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = useTranslations(lang);
-const formName = `contact-${lang}`;
 const id = (field: string) => `${field}-${lang}`;
 ---
 
 <form
-  name={formName}
   method="POST"
-  action={thanksPath(lang)}
-  data-netlify="true"
-  netlify-honeypot="bot-field"
+  action="/api/contact"
   data-contact-form
   class="rounded-2xl border border-border bg-surface p-5 lg:p-8"
 >
-  <input type="hidden" name="form-name" value={formName} />
+  <input type="hidden" name="lang" value={lang} />
   <p class="hidden">
     <label>
       {t('contact.form.honeypot')}

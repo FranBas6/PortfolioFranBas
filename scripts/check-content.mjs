@@ -245,6 +245,7 @@ const SCAN_ROOTS = [
   'package.json',
   'astro.config.mjs',
   'netlify.toml',
+  'functions',
   'tsconfig.json',
   '.gitignore',
 ];
