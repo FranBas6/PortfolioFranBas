@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Personal portfolio of Francisco José Bas Guil (Fran). Static Astro site, Spanish and English, deployed on Netlify. **This repository is public.**
+Personal portfolio of Francisco José Bas Guil (Fran). Static Astro site, Spanish and English, deployed on Cloudflare Pages. **This repository is public.**
 
 ## Read first
 
@@ -45,10 +45,10 @@ npm run dev                    # local server
 npm run build                  # runs check-content first, then astro build
 npm run check:content          # content checks; skips the term list with a warning if missing
 npm run check:content:strict   # same, but the term list is required (used by pre-push)
-npm test                       # tests for the forbidden-term matcher
+npm test                       # tests for the forbidden-term matcher and the contact form handler
 ```
 
-Node 24, pinned in `.nvmrc` (Astro 7 needs ≥ 22.23.4; Netlify also builds with 24). Run `nvm use` in this folder first: the machine's default Node is older and is used by other projects, so never change the global nvm default.
+Node 24, pinned in `.nvmrc` (Astro 7 needs ≥ 22.23.4; Cloudflare Pages reads `.nvmrc` and also has `NODE_VERSION=24`). Run `nvm use` in this folder first: the machine's default Node is older and is used by other projects, so never change the global nvm default.
 
 ## Architecture
 
@@ -56,8 +56,11 @@ Node 24, pinned in `.nvmrc` (Astro 7 needs ≥ 22.23.4; Netlify also builds with
 - `src/i18n/`: `routes.ts` builds every URL (also used by `astro.config.mjs` for sitemap alternates), `ui.ts` holds interface labels (both languages must have the same keys), `utils.ts` has language, date and project-pairing helpers.
 - `src/views/`: language-agnostic views. `src/pages/` only picks the language and renders a view.
 - `scripts/check-content.mjs`: parity, non-translatable fields, images, lengths (`scripts/content-limits.mjs`) and forbidden terms. The pre-push hook (`.githooks/pre-push`) runs it with `--strict` and also scans the messages of the commits being pushed.
-- Root `/` is redirected by language in `netlify.toml` (302); `src/pages/index.astro` is only a non-indexed fallback.
-- Production: pushing `main` deploys to Netlify (`franbasguil.netlify.app`) automatically. `public/googlef31bebfbef8fca96.html` is the Google Search Console verification file: never delete or rename it.
-- No inline `<script>`, `<style>` or `style=""`: `astro.config.mjs` disables inlining so `netlify.toml` can send a strict Content-Security-Policy without `'unsafe-inline'`. Keep it that way (set styles from JS through the CSSOM, never as attributes in markup).
+- Root `/` is redirected by language by a Pages Function (`functions/index.js`, 302); `src/pages/index.astro` is only a non-indexed fallback.
+- Contact form: posts to `/api/contact` (`functions/api/contact.js`; logic and tests in `src/server/contact.mjs`), which emails the message through Resend (secret `RESEND_API_KEY`, plus `CONTACT_TO`, in the Cloudflare project; `.dev.vars` locally, never committed). `public/_routes.json` limits Functions to `/` and `/api/*`; everything else is static.
+- The site's address is written only in `SITE` in `astro.config.mjs`; sitemap, canonical URLs, hreflang, JSON-LD and `robots.txt` (`src/pages/robots.txt.ts`) derive from it.
+- Production: pushing `main` deploys to Cloudflare Pages (`franbasguil.pages.dev`) automatically; other branches get preview deployments. `public/googlef31bebfbef8fca96.html` is the Google Search Console verification file: never delete or rename it.
+- No inline `<script>`, `<style>` or `style=""`: `astro.config.mjs` disables inlining so `public/_headers` can send a strict Content-Security-Policy without `'unsafe-inline'`. Keep it that way (set styles from JS through the CSSOM, never as attributes in markup).
 - After changing a collection schema (`src/content.config.ts`), stop the dev server and delete `.astro/` and `node_modules/.astro/`: the dev content cache keeps entries parsed with the old schema.
+- Local Cloudflare behaviour (headers, root redirect, functions, 404): build, then `npx wrangler pages dev dist`.
 - Visual checks: build, `astro preview`, then a headless Chrome at 360/375/768/1280. On phones an absolutely positioned element that escapes a scroll container widens the whole page, so check `innerWidth` equals the requested width.

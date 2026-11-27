@@ -2,7 +2,7 @@
 
 Personal portfolio of Francisco José Bas Guil, full stack Software Developer (Laravel, Flutter, AI integration). Available in Spanish and English.
 
-**Live:** [franbasguil.netlify.app](https://franbasguil.netlify.app)
+**Live:** [franbasguil.pages.dev](https://franbasguil.pages.dev)
 
 ## Highlights
 
@@ -22,7 +22,8 @@ Personal portfolio of Francisco José Bas Guil, full stack Software Developer (L
 - Tailwind CSS 4, design tokens as CSS variables
 - Astro's native i18n routing and the official sitemap integration
 - Manrope variable font, self-hosted
-- Netlify (hosting, root language redirect, Netlify Forms)
+- Cloudflare Pages (hosting; two small Functions: the root language redirect and the contact form)
+- [Resend](https://resend.com) to email contact form messages
 - [GoatCounter](https://www.goatcounter.com) for visit statistics
 
 No cookies. Visit statistics are cookieless and anonymous; the GoatCounter script is served from the site itself, so the Content-Security-Policy only allows its endpoint in `connect-src`.

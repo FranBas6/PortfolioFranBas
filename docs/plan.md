@@ -608,3 +608,12 @@ Ideas para más adelante: logo de cada proyecto en su tarjeta y en su página; e
 - Aro en el degradado azul y morado del sitio, halo como el de la pantalla y un balanceo lento, como la isla flotante del avatar; quieto con `prefers-reduced-motion`.
 - WebP de 11 a 20 KB según el ancho, en lugar del PNG original de 1,6 MB; solo se descarga la copia visible. Lighthouse sigue en 100.
 - Detalle en `design-system.md`.
+
+### 2026-11-27 · Mudanza de Netlify a Cloudflare Pages
+
+- **Motivo:** el portfolio compartía equipo gratuito de Netlify con otro proyecto (YourFavs). Cuando ese proyecto agotó su cupo de funciones, Netlify pausó el equipo entero y el portfolio devolvía 503 aunque no usara funciones. Se muda a Cloudflare Pages (gratis) para no depender de él.
+- **Cabeceras:** `public/_headers`, con los mismos valores; la CSP sigue sin `'unsafe-inline'`.
+- **Redirección de `/`:** una Pages Function mínima (`functions/index.js`) con el mismo criterio (solo cuenta el primer idioma del navegador). `public/_routes.json` limita las funciones a `/` y `/api/*`: el resto es estático y no consume cupo.
+- **Formulario:** Pages Function propia (`/api/contact`) que envía el mensaje por Resend y redirige a las páginas de gracias de siempre. Elegida frente a Web3Forms (envío directo a un tercero: hay que abrir `form-action`, y su antispam recomendado es un captcha con script) y Formspree (sin página de gracias propia en el plan gratis). La CSP no cambia. La página de privacidad lo explica.
+- **Dirección:** `https://franbasguil.pages.dev`, escrita solo en `astro.config.mjs`; `robots.txt` pasa a generarse a partir de ella. Más adelante habrá dominio propio.
+- `netlify.toml` y el proyecto de Netlify se mantienen hasta verificar el sitio en Cloudflare.

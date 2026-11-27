@@ -176,7 +176,7 @@ Foco en todo: `outline: 2px solid var(--color-accent); outline-offset: 2px` con 
 - **Error:** borde `danger`, icono de 18 px (círculo con «!») dentro del campo a la derecha y mensaje de 14 px, 600, en `danger`, a 8 px. Nunca solo con color.
 - **Sin JavaScript:** `:user-invalid`, que solo se activa cuando la persona ha tocado el campo o ha intentado enviar. Con `placeholder=" "` y `:placeholder-shown` se distingue el campo vacío («Rellena este campo.») del email mal escrito («Escribe un email válido, como nombre@dominio.com.»). El aviso propio del navegador se mantiene.
 - **Enviando:** botón desactivado con «Enviando…», `aria-busy="true"` en el formulario y campos `readonly`.
-- **Enviado:** Netlify Forms lleva a la página «Mensaje enviado» del idioma (`action` del formulario).
+- **Enviado:** la función `/api/contact` envía el mensaje y redirige a la página «Mensaje enviado» del idioma. Si el envío falla, muestra un error con el email, nunca la página de gracias.
 
 ## Páginas
 
