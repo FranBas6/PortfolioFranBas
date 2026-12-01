@@ -622,3 +622,10 @@ Ideas para más adelante: logo de cada proyecto en su tarjeta y en su página; e
 
 - Con el sitio verificado en Cloudflare Pages (cabeceras, redirección de `/`, 404, formulario con un envío real, Lighthouse 100), se cierra Netlify sin redirigir la dirección antigua: se quita `netlify.toml` y Fran borra el proyecto en Netlify.
 - Search Console: nueva propiedad `https://franbasguil.pages.dev/` verificada con el mismo archivo HTML (la redirección que hace Pages al quitar `.html` no afecta) y sitemap enviado.
+
+### 2026-12-02 · Fase 6: movimiento
+
+- **Objetivo:** dar más vida al portfolio, inspirándose en webs con *motion design*, sin perder el estilo actual (escena nocturna, colores, avatar) ni la CSP estricta, la accesibilidad o el rendimiento.
+- **Orden:** 6a (transiciones entre páginas, entradas al hacer scroll, «Hola, soy» y degradado en «full stack»), 6b (cursor de luz de lámpara), 6c (proyectos fijos al hacer scroll, línea de progreso en experiencia, cifras animadas) y 6d (escena de la presentación en 3D real con Three.js, comparada con una versión por capas en CSS; se queda solo una).
+- **Vuelta atrás:** la versión anterior queda marcada con la etiqueta `v1-design`. La rama de la fase se mantiene en GitHub después de unirla (excepción a la regla de borrar ramas) y se une con un único commit de unión, para poder deshacerla de una vez.
+- **6a aprobada.** Detalle en `design-system.md` («Movimiento y accesibilidad»).

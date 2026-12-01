@@ -186,8 +186,14 @@ Foco en todo: `outline: 2px solid var(--color-accent); outline-offset: 2px` con 
 
 ## Movimiento y accesibilidad (WCAG AA)
 
-- Transiciones de 160 ms en controles y 180 ms en tarjetas (`background`, `color`, `border-color`, `box-shadow`). Sin animaciones al hacer scroll ni efectos de escritura.
-- Con `prefers-reduced-motion: reduce`, sin transiciones y con la escena de la presentación quieta.
+- Transiciones de 160 ms en controles y 180 ms en tarjetas (`background`, `color`, `border-color`, `box-shadow`). Sin efectos de escritura.
+- **Fase 6a (movimiento, aprobada el 2026-12-02):**
+  - Línea sobre el nombre: «— Hola, soy» / «— Hi, I'm», 13–14 px, 700, mayúsculas con 0,16 em de espaciado, en `text-secondary`, con un trazo de 36 px en degradado `#82aaff` → `#c792ea`. «full stack» del rol lleva el degradado del avatar (`text-gradient`).
+  - Entrada de la presentación: cascada de 700 ms (subida de 24 px y fundido) con retrasos de 90 ms entre bloques; el nombre no se anima para que pinte al instante.
+  - Entradas al hacer scroll: títulos de sección y bloques con `data-reveal` (tarjetas de proyecto, puntos y puestos de experiencia, grupos de habilidades, apartados de proyecto) suben 24 px y aparecen mientras entran en pantalla (animación ligada al scroll, solo donde se soporta).
+  - Cambio de página: fundido de 450 ms; la cabecera fija no se mueve. De una tarjeta de proyecto a su página, la portada y el título viajan a la cabecera del proyecto, y al volver hacen el camino inverso (transiciones de vista entre documentos).
+  - Todo es mejora progresiva: sin soporte del navegador, la web se ve como antes.
+- Con `prefers-reduced-motion: reduce`, sin transiciones ni animaciones de entrada, sin transiciones de vista y con la escena de la presentación quieta.
 - Únicas animaciones continuas: la escena de la presentación y el balanceo del avatar (ver «Ilustraciones y recursos»), lentas y sutiles, sin efectos de escritura.
 - Foco visible: anillo de 2 px en `accent` con `outline-offset: 2px`, mediante `:focus-visible`.
 - Zonas táctiles de 44 px como mínimo.
