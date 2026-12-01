@@ -11,6 +11,7 @@ const { id, title, border = true } = Astro.props;
 ---
 
 <section
+  data-reveal
   aria-labelledby={id}
   class:list={[
     'pt-10 lg:grid lg:grid-cols-[280px_minmax(0,1fr)] lg:gap-10 lg:py-10',

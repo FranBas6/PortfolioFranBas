@@ -333,3 +333,86 @@
     }
   }
 }
+
+/* ---------------------------------------------------------------------------
+ * Phase 6a · Motion. Everything here is progressive enhancement: browsers
+ * without these features, and visitors who ask for reduced motion, get the
+ * static site exactly as before.
+ * ------------------------------------------------------------------------- */
+
+/* Text with the avatar's blue-to-purple gradient ("full stack" in the hero). */
+@utility text-gradient {
+  background: linear-gradient(90deg, #82aaff 0%, #a5b4fc 45%, #c792ea 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Small line before the name: "— Hola, soy". */
+.hero-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+  &::before {
+    content: '';
+    width: 36px;
+    height: 1px;
+    background: linear-gradient(90deg, #82aaff, #c792ea);
+  }
+  @media (width >= 64rem) {
+    font-size: 14px;
+    margin-bottom: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Cross-document view transitions: a soft cross-fade on every page change,
+     and the project card's cover and title morph into the project page header
+     (names set by src/scripts/view-transitions.ts). */
+  @view-transition {
+    navigation: auto;
+  }
+  ::view-transition-group(*) {
+    animation-duration: 450ms;
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .vt-header {
+    view-transition-name: site-header;
+  }
+
+  /* Hero: the intro enters in a short cascade on load. The name itself is not
+     faded, so it paints at once (it is the largest text on the page). */
+  .hero-intro > :not(h1) {
+    animation: rise-in 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  /* Children: 1 mobile avatar, 2 eyebrow, 3 name (not faded), 4 role, 5 tagline,
+     6 highlights, 7 main stack, 8 buttons. */
+  .hero-intro > :nth-child(4) { animation-delay: 90ms; }
+  .hero-intro > :nth-child(5) { animation-delay: 180ms; }
+  .hero-intro > :nth-child(6) { animation-delay: 270ms; }
+  .hero-intro > :nth-child(7) { animation-delay: 360ms; }
+  .hero-intro > :nth-child(n + 8) { animation-delay: 450ms; }
+
+  /* Scroll reveal: section titles and marked blocks rise in as they enter. */
+  @supports (animation-timeline: view()) {
+    .section-title,
+    [data-reveal] {
+      animation: rise-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}

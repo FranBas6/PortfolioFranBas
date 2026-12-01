@@ -8,7 +8,7 @@ import ProjectFacts from '../components/project/ProjectFacts.astro';
 import ProjectNav from '../components/project/ProjectNav.astro';
 import ProjectSection from '../components/project/ProjectSection.astro';
 import Icon from '../components/ui/Icon.astro';
-import { sectionPath, type Lang } from '../i18n/routes';
+import { projectPath, sectionPath, type Lang } from '../i18n/routes';
 import {
   getProjectAlternates,
   getProjects,
@@ -25,6 +25,8 @@ interface Props {
 const { lang, entry } = Astro.props;
 const t = useTranslations(lang);
 const project = entry.data;
+// Shared-element view transition with the project's card on the home page (src/scripts/view-transitions.ts).
+const ownPath = projectPath(lang, project.slug);
 
 const alternates = await getProjectAlternates(entry);
 // Free Markdown body (data attributions such as TMDB's), shown near the end.
@@ -70,6 +72,8 @@ const skillName = new Map(
           }
         </ul>
         <h1
+          data-vt="title"
+          data-vt-href={ownPath}
           class="mt-5 flex items-center gap-3.5 text-[40px] leading-[1.1] font-extrabold tracking-[-0.025em] lg:gap-[18px] lg:text-[64px] lg:leading-[1.05] lg:tracking-[-0.03em]"
         >
           {
@@ -107,6 +111,8 @@ const skillName = new Map(
       <Image
         src={project.cover.src}
         alt={project.cover.alt}
+        data-vt="cover"
+        data-vt-href={ownPath}
         widths={[720, 1120, 1680, 2240]}
         sizes="(min-width: 1184px) 1120px, calc(100vw - 40px)"
         loading="eager"

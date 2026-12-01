@@ -30,6 +30,7 @@ const es = {
   'hero.downloadCv': 'Descargar CV',
   'hero.mainStack': 'Stack principal',
   'hero.avatarAlt': 'Avatar de Fran en pixel art',
+  'hero.eyebrow': 'Hola, soy',
 
   'projects.title': 'Proyectos',
   'projects.viewProject': 'Ver proyecto',
@@ -135,6 +136,7 @@ const en = {
   'hero.downloadCv': 'Download CV',
   'hero.mainStack': 'Main stack',
   'hero.avatarAlt': 'Fran’s pixel art avatar',
+  'hero.eyebrow': 'Hi, I’m',
 
   'projects.title': 'Projects',
   'projects.viewProject': 'View project',

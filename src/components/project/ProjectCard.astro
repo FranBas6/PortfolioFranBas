@@ -28,6 +28,7 @@ const href = projectPath(lang, data.slug);
 ---
 
 <article
+  data-reveal
   class:list={[
     'card relative flex w-full flex-col overflow-hidden rounded-2xl border border-border bg-surface',
     featured
@@ -44,6 +45,8 @@ const href = projectPath(lang, data.slug);
     <Image
       src={data.cover.src}
       alt={data.cover.alt}
+      data-vt="cover"
+      data-vt-href={href}
       widths={featured ? [480, 720, 960, 1320] : [480, 720, 960]}
       sizes={featured
         ? '(min-width: 1024px) 660px, (min-width: 768px) 50vw, 100vw'
@@ -69,6 +72,8 @@ const href = projectPath(lang, data.slug);
     </ul>
     <div class="mt-5 lg:mt-0">
       <h3
+        data-vt="title"
+        data-vt-href={href}
         class:list={[
           'flex items-center gap-3 text-xl leading-[1.25] font-bold lg:text-[22px]',
           featured && 'lg:text-[32px] lg:leading-[1.15] lg:font-extrabold lg:tracking-[-0.02em]',

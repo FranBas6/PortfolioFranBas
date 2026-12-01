@@ -72,6 +72,10 @@ if (!site) throw new Error(`Missing src/content/site/${lang}.yaml`);
       async
       data-goatcounter="https://franbasguil.goatcounter.com/count"
       src="/js/count.v5.js"></script>
+    <!-- Phase 6a: card ↔ project page morph. Classic script: it must run before pagereveal,
+         and the first frame waits for <main> so the elements to morph exist. -->
+    <link rel="expect" href="#content" blocking="render" />
+    <script is:inline src="/js/view-transitions.v1.js"></script>
   </head>
   <body class="flex min-h-dvh flex-col">
     {
