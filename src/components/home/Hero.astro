@@ -295,7 +295,12 @@ if (sceneLayers.length < 2) throw new Error('hero-scene.svg: no data-layer group
 
   @supports (animation-timeline: view()) {
     .hs-tilt {
-      animation: hs-recede linear both;
+      /* Longhands on purpose: the CSS minifier would fold a shorthand plus
+         animation-timeline into one declaration that Chrome rejects. */
+      animation-name: hs-recede;
+      animation-duration: auto;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
       animation-timeline: view();
       animation-range: exit 0% exit 100%;
     }

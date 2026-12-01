@@ -147,7 +147,10 @@ const skillName = new Map(
                 {project.metrics.map((metric) => (
                   <div class="grid grid-cols-[96px_1fr] items-baseline gap-3 border-b border-border py-3 lg:flex lg:flex-col-reverse lg:justify-end lg:gap-1 lg:border-0 lg:py-0">
                     <dt class="text-[15px] text-text-secondary">{metric.label}</dt>
-                    <dd class="order-first text-[32px] leading-[1.1] font-extrabold tracking-[-0.02em] tabular-nums lg:order-none lg:text-5xl lg:leading-none lg:tracking-[-0.03em]">
+                    <dd
+                      class="order-first text-[32px] leading-[1.1] font-extrabold tracking-[-0.02em] tabular-nums lg:order-none lg:text-5xl lg:leading-none lg:tracking-[-0.03em]"
+                      data-count={metric.value}
+                    >
                       {metric.value}
                     </dd>
                   </div>

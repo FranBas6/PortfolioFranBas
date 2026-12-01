@@ -403,7 +403,12 @@
   @supports (animation-timeline: view()) {
     .section-title,
     [data-reveal] {
-      animation: rise-in linear both;
+      /* Longhands on purpose: the CSS minifier would fold a shorthand plus
+         animation-timeline into one declaration that Chrome rejects. */
+      animation-name: rise-in;
+      animation-duration: auto;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
       animation-timeline: view();
       animation-range: entry 0% entry 60%;
     }
@@ -464,4 +469,94 @@
     rgba(255, 180, 107, 0.08) 40%,
     rgba(255, 180, 107, 0) 70%
   );
+}
+
+/* ---------------------------------------------------------------------------
+ * Phase 6c · Experience progress rail (from lg). A line down the left of the
+ * highlights fills with the avatar gradient as the list scrolls past the
+ * middle of the screen, and each point lights up when it gets there.
+ * ------------------------------------------------------------------------- */
+@media (width >= 64rem) {
+  .xp-rail {
+    position: relative;
+    padding-left: 32px;
+    &::before,
+    &::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 6px;
+      width: 2px;
+      border-radius: 2px;
+      background: var(--color-border);
+    }
+    &::after {
+      background: linear-gradient(180deg, #82aaff, #a5b4fc 50%, #c792ea);
+      transform-origin: top;
+      transform: scaleY(0);
+    }
+    > li {
+      position: relative;
+      &::before {
+        content: '';
+        position: absolute;
+        top: 34px;
+        left: -32px;
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        border: 2px solid var(--color-border-strong);
+        background: var(--color-bg-base);
+        z-index: 1;
+      }
+    }
+  }
+  /* Without scroll-driven animations, or with reduced motion: the rail is full and every point lit. */
+  .xp-rail::after {
+    transform: none;
+  }
+  .xp-rail > li::before {
+    border-color: #a5b4fc;
+    background: #a5b4fc;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .xp-rail::after {
+        transform: scaleY(0);
+        /* Longhands on purpose: the CSS minifier would fold a shorthand plus
+           animation-timeline into one declaration that Chrome rejects. */
+        animation-name: xp-fill;
+        animation-duration: auto;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: view();
+        animation-range: entry 50% exit 50%;
+      }
+      .xp-rail > li::before {
+        border-color: var(--color-border-strong);
+        background: var(--color-bg-base);
+        /* Longhands on purpose: the CSS minifier would fold a shorthand plus
+           animation-timeline into one declaration that Chrome rejects. */
+        animation-name: xp-dot;
+        animation-duration: auto;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: view();
+        animation-range: cover 40% cover 50%;
+      }
+    }
+  }
+}
+@keyframes xp-fill {
+  to {
+    transform: scaleY(1);
+  }
+}
+@keyframes xp-dot {
+  to {
+    border-color: #a5b4fc;
+    background: #a5b4fc;
+    box-shadow: 0 0 16px rgba(165, 180, 252, 0.7);
+  }
 }
