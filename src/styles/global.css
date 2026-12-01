@@ -416,3 +416,52 @@
     transform: translateY(24px);
   }
 }
+
+/* ---------------------------------------------------------------------------
+ * Phase 6b · Cursor light (src/scripts/cursor.ts). The system arrow stays;
+ * this is a warm halo, like the lamp of the hero scene, following the mouse.
+ * ------------------------------------------------------------------------- */
+.cursor-halo {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 40; /* under the sticky header (z-50) */
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 300ms ease;
+  will-change: transform;
+}
+.cursor-halo::before {
+  content: '';
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  margin: -150px 0 0 -150px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 201, 138, 0.12) 0%,
+    rgba(255, 180, 107, 0.05) 35%,
+    rgba(255, 180, 107, 0) 70%
+  );
+  mix-blend-mode: screen;
+  transition:
+    width 260ms ease,
+    height 260ms ease,
+    margin 260ms ease;
+}
+.has-cursor-light .cursor-halo {
+  opacity: 1;
+}
+/* Over something clickable: a smaller, brighter pool of light. */
+.cursor-on-link .cursor-halo::before {
+  width: 140px;
+  height: 140px;
+  margin: -70px 0 0 -70px;
+  background: radial-gradient(
+    circle,
+    rgba(255, 215, 160, 0.2) 0%,
+    rgba(255, 180, 107, 0.08) 40%,
+    rgba(255, 180, 107, 0) 70%
+  );
+}
