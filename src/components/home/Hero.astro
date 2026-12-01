@@ -22,10 +22,24 @@ const highlightColour = ['bg-editor-blue', 'bg-editor-green', 'bg-editor-purple'
 // The scene is inlined, not an <img>: an animated SVG image is repainted whole
 // on every frame (~5 % of a core), while inline its animations are nearly free.
 // The content credential stays in the source file; the copy in the page drops it.
-const heroScene = heroSceneSource
+const heroSvg = heroSceneSource
   .replace(/<metadata>[\s\S]*?<\/metadata>/, '')
-  .replace(' xmlns:c2pa="http://c2pa.org/manifest"', '')
-  .replace('<svg ', '<svg class="aspect-[5/4] h-auto w-full" ');
+  .replace(' xmlns:c2pa="http://c2pa.org/manifest"', '');
+
+// Phase 6 (motion): the scene is split into its depth layers (data-layer groups
+// in the source), one inline SVG each, stacked in a CSS 3D space. The first
+// layer carries the shared <defs>; ids are document-wide, so the others can
+// reference its gradients, filters and mask.
+const defs = heroSvg.match(/<defs>[\s\S]*?<\/defs>/)?.[0] ?? '';
+const sceneLayers = [
+  ...heroSvg.matchAll(/<g data-layer="(\w+)">([\s\S]*?)<\/g>(?=<g data-layer=|<\/g>)/g),
+].map(([, name, content], index) => ({
+  name,
+  svg:
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 800" aria-hidden="true" class="hs-layer-svg">` +
+    `${index === 0 ? defs : ''}<g mask="url(#hs-b)">${content}</g></svg>`,
+}));
+if (sceneLayers.length < 2) throw new Error('hero-scene.svg: no data-layer groups found');
 ---
 
 <section aria-labelledby="hero-title" class="bg-hero">
@@ -94,18 +108,30 @@ const heroScene = heroSceneSource
       </div>
     </div>
 
-    <div class="hero-scene relative hidden lg:block">
-      <Fragment set:html={heroScene} />
-      <!-- From lg the avatar floats in the empty night sky, top right of the scene. -->
-      <span class="hero-avatar hero-avatar-sky">
-        <Image
-          src={avatar}
-          alt={t('hero.avatarAlt')}
-          widths={[192, 288, 384]}
-          sizes="(min-width: 80rem) 150px, 12vw"
-          loading="lazy"
-        />
-      </span>
+    <div class="hero-scene relative hidden lg:block" data-hero-scene>
+      <div class="hs-cam">
+        <div class="hs-tilt">
+          <div class="hs-rig" data-hs-rig>
+            {
+              sceneLayers.map((layer) => (
+                <div class="hs-layer" data-layer={layer.name} set:html={layer.svg} />
+              ))
+            }
+            <!-- From lg the avatar floats in the empty night sky, top right, in front of the scene. -->
+            <div class="hs-layer hs-layer-avatar" data-layer="avatar">
+              <span class="hero-avatar hero-avatar-sky">
+                <Image
+                  src={avatar}
+                  alt={t('hero.avatarAlt')}
+                  widths={[192, 288, 384]}
+                  sizes="(min-width: 80rem) 150px, 12vw"
+                  loading="lazy"
+                />
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -220,9 +246,84 @@ const heroScene = heroSceneSource
     0%, 100% { transform: translateY(0); }
     50% { transform: translateY(-8px); }
   }
+
+  /*
+   * Phase 6, scene in 3D (CSS version): layers at different depths inside a
+   * perspective camera (P = 1400px). Each layer is scaled by (P - z) / P so the flat
+   * picture is unchanged until the rig turns. The pointer turns the rig a few
+   * degrees (--hs-rx / --hs-ry, set from JS through the CSSOM); scrolling the
+   * hero away tilts the whole scene back (scroll-driven animation).
+   */
+  .hs-cam {
+    perspective: 1400px;
+    perspective-origin: 50% 45%;
+  }
+  .hs-tilt,
+  .hs-rig {
+    transform-style: preserve-3d;
+  }
+  .hs-rig {
+    position: relative;
+    aspect-ratio: 5 / 4;
+    transform: rotateX(var(--hs-rx, 0deg)) rotateY(var(--hs-ry, 0deg));
+    transition: transform 900ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .hs-layer {
+    position: absolute;
+    inset: 0;
+    transform: translateZ(var(--hs-z, 0px)) scale(var(--hs-s, 1));
+  }
+  .hs-layer-svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .hs-layer[data-layer='sky'] { --hs-z: -180px; --hs-s: 1.1286; }
+  .hs-layer[data-layer='glow'] { --hs-z: -120px; --hs-s: 1.0857; }
+  .hs-layer[data-layer='desk'] { --hs-z: -50px; --hs-s: 1.0357; }
+  .hs-layer[data-layer='monitor'] { --hs-z: -30px; --hs-s: 1.0214; }
+  .hs-layer[data-layer='props'] { --hs-z: 20px; --hs-s: 0.9857; }
+  .hs-layer[data-layer='chair'] { --hs-z: 90px; --hs-s: 0.9357; }
+  .hs-layer[data-layer='vignette'] { --hs-z: 110px; --hs-s: 0.9214; pointer-events: none; }
+  .hs-layer-avatar { --hs-z: 70px; --hs-s: 0.9500; pointer-events: none; }
+  .hs-layer-avatar .hero-avatar { pointer-events: auto; }
+
+  @supports (animation-timeline: view()) {
+    .hs-tilt {
+      animation: hs-recede linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+    @keyframes hs-recede {
+      to { transform: translateY(6%) rotateX(14deg) scale(0.92); opacity: 0.55; }
+    }
+  }
+
+  /* Three.js version (?scene=three): the canvas covers the CSS scene once it has drawn a frame.
+     The CSS scene stays in the page (transparent) so the avatar keeps its alt text. */
+  .hs-three {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .hero-scene.is-three .hs-cam {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* Comparison switch while phase 6 is open: ?scene=flat shows v1 (no depth). */
+  .hero-scene.is-flat .hs-layer { transform: none; }
+  .hero-scene.is-flat .hs-tilt { animation: none; }
+
   @media (prefers-reduced-motion: reduce) {
     .hero-scene * {
       animation: none !important;
+    }
+    .hs-rig {
+      transform: none;
+      transition: none;
     }
     .hero-avatar-sky {
       animation: none;
@@ -232,3 +333,53 @@ const heroScene = heroSceneSource
     }
   }
 </style>
+
+<script>
+  // Phase 6: the scene turns a few degrees towards the pointer (mouse only,
+  // never with reduced motion). Styles go through the CSSOM, so the strict CSP
+  // (no inline styles) is respected.
+  const scene = document.querySelector<HTMLElement>('[data-hero-scene]');
+  const rig = scene?.querySelector<HTMLElement>('[data-hs-rig]');
+  const params = new URLSearchParams(location.search);
+  if (scene && params.get('scene') === 'flat') scene.classList.add('is-flat');
+
+  const canTilt =
+    matchMedia('(hover: hover) and (pointer: fine)').matches &&
+    !matchMedia('(prefers-reduced-motion: reduce)').matches &&
+    !scene?.classList.contains('is-flat');
+
+  // ?scene=three: the Three.js version, loaded only when asked for and only where it can run.
+  const wantsThree = params.get('scene') === 'three';
+  const canThree =
+    wantsThree &&
+    matchMedia('(min-width: 64rem) and (hover: hover) and (pointer: fine)').matches &&
+    !matchMedia('(prefers-reduced-motion: reduce)').matches &&
+    !!document.createElement('canvas').getContext('webgl2');
+  if (scene && canThree) {
+    import('../../scripts/hero-three').then(({ startHeroThree }) => startHeroThree(scene)).catch(() => {});
+  }
+
+  if (scene && rig && canTilt && !canThree) {
+    const MAX_X = 5; // degrees, up/down
+    const MAX_Y = 8; // degrees, left/right
+    let frame = 0;
+    let target = { x: 0, y: 0 };
+    const apply = () => {
+      frame = 0;
+      rig.style.setProperty('--hs-rx', `${(-target.y * MAX_X).toFixed(2)}deg`);
+      rig.style.setProperty('--hs-ry', `${(target.x * MAX_Y).toFixed(2)}deg`);
+    };
+    const section = scene.closest('section') ?? document.body;
+    section.addEventListener('pointermove', (event) => {
+      const box = scene.getBoundingClientRect();
+      const nx = (event.clientX - (box.left + box.width / 2)) / (window.innerWidth / 2);
+      const ny = (event.clientY - (box.top + box.height / 2)) / (window.innerHeight / 2);
+      target = { x: Math.max(-1, Math.min(1, nx)), y: Math.max(-1, Math.min(1, ny)) };
+      if (!frame) frame = requestAnimationFrame(apply);
+    });
+    section.addEventListener('pointerleave', () => {
+      target = { x: 0, y: 0 };
+      if (!frame) frame = requestAnimationFrame(apply);
+    });
+  }
+</script>
