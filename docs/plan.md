@@ -630,3 +630,4 @@ Ideas para más adelante: logo de cada proyecto en su tarjeta y en su página; e
 - **Vuelta atrás:** la versión anterior queda marcada con la etiqueta `v1-design`. La rama de la fase se mantiene en GitHub después de unirla (excepción a la regla de borrar ramas) y se une con un único commit de unión, para poder deshacerla de una vez.
 - **6a aprobada.** Detalle en `design-system.md` («Movimiento y accesibilidad»).
 - **6b aprobada:** luz de cursor tipo flexo, versión solo halo y algo más pequeña; se descarta la variante con aro.
+- **6c aprobada:** proyectos fijos al hacer scroll con la portada en perspectiva, línea de progreso en experiencia y cifras animadas. Se corrige además un fallo que desactivaba en Chrome todas las animaciones ligadas al scroll (incluidas las de la 6a).
