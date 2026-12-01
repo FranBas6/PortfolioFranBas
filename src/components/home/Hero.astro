@@ -108,7 +108,7 @@ if (sceneLayers.length < 2) throw new Error('hero-scene.svg: no data-layer group
       </div>
     </div>
 
-    <div class="hero-scene relative hidden lg:block" data-hero-scene>
+    <div class="hero-scene is-flat relative hidden lg:block" data-hero-scene>
       <div class="hs-cam">
         <div class="hs-tilt">
           <div class="hs-rig" data-hs-rig>
@@ -313,7 +313,7 @@ if (sceneLayers.length < 2) throw new Error('hero-scene.svg: no data-layer group
     pointer-events: none;
   }
 
-  /* Comparison switch while phase 6 is open: ?scene=flat shows v1 (no depth). */
+  /* While phase 6 is open the default is v1 (no depth); ?scene=css or ?scene=three opt in. */
   .hero-scene.is-flat .hs-layer { transform: none; }
   .hero-scene.is-flat .hs-tilt { animation: none; }
 
@@ -341,7 +341,8 @@ if (sceneLayers.length < 2) throw new Error('hero-scene.svg: no data-layer group
   const scene = document.querySelector<HTMLElement>('[data-hero-scene]');
   const rig = scene?.querySelector<HTMLElement>('[data-hs-rig]');
   const params = new URLSearchParams(location.search);
-  if (scene && params.get('scene') === 'flat') scene.classList.add('is-flat');
+  // v1 (flat) is the default until phase 6d decides; ?scene=css and ?scene=three are the prototypes.
+  if (scene && ['css', 'three'].includes(params.get('scene') ?? '')) scene.classList.remove('is-flat');
 
   const canTilt =
     matchMedia('(hover: hover) and (pointer: fine)').matches &&
