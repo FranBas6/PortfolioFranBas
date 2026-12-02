@@ -622,3 +622,13 @@ Ideas para más adelante: logo de cada proyecto en su tarjeta y en su página; e
 
 - Con el sitio verificado en Cloudflare Pages (cabeceras, redirección de `/`, 404, formulario con un envío real, Lighthouse 100), se cierra Netlify sin redirigir la dirección antigua: se quita `netlify.toml` y Fran borra el proyecto en Netlify.
 - Search Console: nueva propiedad `https://franbasguil.pages.dev/` verificada con el mismo archivo HTML (la redirección que hace Pages al quitar `.html` no afecta) y sitemap enviado.
+
+### 2026-12-02 · Fase 6: movimiento
+
+- **Objetivo:** dar más vida al portfolio, inspirándose en webs con *motion design*, sin perder el estilo actual (escena nocturna, colores, avatar) ni la CSP estricta, la accesibilidad o el rendimiento.
+- **Orden:** 6a (transiciones entre páginas, entradas al hacer scroll, «Hola, soy» y degradado en «full stack»), 6b (cursor de luz de lámpara), 6c (proyectos fijos al hacer scroll, línea de progreso en experiencia, cifras animadas) y 6d (escena de la presentación en 3D real con Three.js, comparada con una versión por capas en CSS; se queda solo una).
+- **Vuelta atrás:** la versión anterior queda marcada con la etiqueta `v1-design`. La rama de la fase se mantiene en GitHub después de unirla (excepción a la regla de borrar ramas) y se une con un único commit de unión, para poder deshacerla de una vez.
+- **6a aprobada.** Detalle en `design-system.md` («Movimiento y accesibilidad»).
+- **6b aprobada:** luz de cursor tipo flexo, versión solo halo y algo más pequeña; se descarta la variante con aro.
+- **6c aprobada:** proyectos fijos al hacer scroll con la portada en perspectiva, línea de progreso en experiencia y cifras animadas. Se corrige además un fallo que desactivaba en Chrome todas las animaciones ligadas al scroll (incluidas las de la 6a).
+- **6d aprobada (escena de la presentación):** se probaron una escena en 3D con Three.js (habitación modelada; después con un personaje CC0) y dos rediseños en SVG con Claude Design. Se descartaron: el 3D resultaba antinatural y los SVG no daban el realismo buscado. Se queda una **ilustración pintada hecha con ChatGPT**, servida en WebP solo en escritorio, con una **capa SVG animada encima** (código escribiéndose, luz de la pantalla sobre la persona, teclas que se encienden, flexo con polvo, vapor, LED y estrellas) y un ligero giro hacia el ratón. La persona no se mueve, porque forma parte de la imagen. Se retiran el prototipo de Three.js, el modelo 3D y la dependencia.

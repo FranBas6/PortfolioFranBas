@@ -23,6 +23,7 @@ Personal portfolio of Francisco José Bas Guil, full stack Software Developer (L
 - Astro's native i18n routing and the official sitemap integration
 - Manrope variable font, self-hosted
 - Cloudflare Pages (hosting; two small Functions: the root language redirect and the contact form)
+- Hero illustration painted with ChatGPT (it keeps OpenAI's content credential), brought to life by an inline SVG overlay animated with CSS
 - [Resend](https://resend.com) to email contact form messages
 - [GoatCounter](https://www.goatcounter.com) for visit statistics
 

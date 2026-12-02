@@ -1,5 +1,6 @@
 ---
 import ProjectCard from '../project/ProjectCard.astro';
+import ProjectShowcase from './ProjectShowcase.astro';
 import { sections, type Lang } from '../../i18n/routes';
 import { useTranslations, type Project } from '../../i18n/utils';
 
@@ -16,7 +17,8 @@ const t = useTranslations(lang);
 <section id={sections.projects[lang]} aria-labelledby="projects-title" class="py-16 lg:py-24">
   <div class="container-site">
     <h2 id="projects-title" class="section-title">{t('projects.title')}</h2>
-    <ul class="mt-8 grid gap-6 md:grid-cols-2 lg:mt-10 lg:grid-cols-1">
+    <!-- Below lg: cards. From lg: the pinned showcase (phase 6c). -->
+    <ul class="mt-8 grid gap-6 md:grid-cols-2 lg:hidden">
       {
         projects.map((project, index) => (
           <li class="flex">
@@ -30,5 +32,6 @@ const t = useTranslations(lang);
         ))
       }
     </ul>
+    <ProjectShowcase lang={lang} projects={projects} skillName={skillName} />
   </div>
 </section>

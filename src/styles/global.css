@@ -333,3 +333,230 @@
     }
   }
 }
+
+/* ---------------------------------------------------------------------------
+ * Phase 6a · Motion. Everything here is progressive enhancement: browsers
+ * without these features, and visitors who ask for reduced motion, get the
+ * static site exactly as before.
+ * ------------------------------------------------------------------------- */
+
+/* Text with the avatar's blue-to-purple gradient ("full stack" in the hero). */
+@utility text-gradient {
+  background: linear-gradient(90deg, #82aaff 0%, #a5b4fc 45%, #c792ea 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Small line before the name: "— Hola, soy". */
+.hero-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+  &::before {
+    content: '';
+    width: 36px;
+    height: 1px;
+    background: linear-gradient(90deg, #82aaff, #c792ea);
+  }
+  @media (width >= 64rem) {
+    font-size: 14px;
+    margin-bottom: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Cross-document view transitions: a soft cross-fade on every page change,
+     and the project card's cover and title morph into the project page header
+     (names set by src/scripts/view-transitions.ts). */
+  @view-transition {
+    navigation: auto;
+  }
+  ::view-transition-group(*) {
+    animation-duration: 450ms;
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .vt-header {
+    view-transition-name: site-header;
+  }
+
+  /* Hero: the intro enters in a short cascade on load. The name itself is not
+     faded, so it paints at once (it is the largest text on the page). */
+  .hero-intro > :not(h1) {
+    animation: rise-in 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  /* Children: 1 mobile avatar, 2 eyebrow, 3 name (not faded), 4 role, 5 tagline,
+     6 highlights, 7 main stack, 8 buttons. */
+  .hero-intro > :nth-child(4) { animation-delay: 90ms; }
+  .hero-intro > :nth-child(5) { animation-delay: 180ms; }
+  .hero-intro > :nth-child(6) { animation-delay: 270ms; }
+  .hero-intro > :nth-child(7) { animation-delay: 360ms; }
+  .hero-intro > :nth-child(n + 8) { animation-delay: 450ms; }
+
+  /* Scroll reveal: section titles and marked blocks rise in as they enter. */
+  @supports (animation-timeline: view()) {
+    .section-title,
+    [data-reveal] {
+      /* Longhands on purpose: the CSS minifier would fold a shorthand plus
+         animation-timeline into one declaration that Chrome rejects. */
+      animation-name: rise-in;
+      animation-duration: auto;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * Phase 6b · Cursor light (src/scripts/cursor.ts). The system arrow stays;
+ * this is a warm halo, like the lamp of the hero scene, following the mouse.
+ * ------------------------------------------------------------------------- */
+.cursor-halo {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 40; /* under the sticky header (z-50) */
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 300ms ease;
+  will-change: transform;
+}
+.cursor-halo::before {
+  content: '';
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  margin: -150px 0 0 -150px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 201, 138, 0.12) 0%,
+    rgba(255, 180, 107, 0.05) 35%,
+    rgba(255, 180, 107, 0) 70%
+  );
+  mix-blend-mode: screen;
+  transition:
+    width 260ms ease,
+    height 260ms ease,
+    margin 260ms ease;
+}
+.has-cursor-light .cursor-halo {
+  opacity: 1;
+}
+/* Over something clickable: a smaller, brighter pool of light. */
+.cursor-on-link .cursor-halo::before {
+  width: 140px;
+  height: 140px;
+  margin: -70px 0 0 -70px;
+  background: radial-gradient(
+    circle,
+    rgba(255, 215, 160, 0.2) 0%,
+    rgba(255, 180, 107, 0.08) 40%,
+    rgba(255, 180, 107, 0) 70%
+  );
+}
+
+/* ---------------------------------------------------------------------------
+ * Phase 6c · Experience progress rail (from lg). A line down the left of the
+ * highlights fills with the avatar gradient as the list scrolls past the
+ * middle of the screen, and each point lights up when it gets there.
+ * ------------------------------------------------------------------------- */
+@media (width >= 64rem) {
+  .xp-rail {
+    position: relative;
+    padding-left: 32px;
+    &::before,
+    &::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 6px;
+      width: 2px;
+      border-radius: 2px;
+      background: var(--color-border);
+    }
+    &::after {
+      background: linear-gradient(180deg, #82aaff, #a5b4fc 50%, #c792ea);
+      transform-origin: top;
+      transform: scaleY(0);
+    }
+    > li {
+      position: relative;
+      &::before {
+        content: '';
+        position: absolute;
+        top: 34px;
+        left: -32px;
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        border: 2px solid var(--color-border-strong);
+        background: var(--color-bg-base);
+        z-index: 1;
+      }
+    }
+  }
+  /* Without scroll-driven animations, or with reduced motion: the rail is full and every point lit. */
+  .xp-rail::after {
+    transform: none;
+  }
+  .xp-rail > li::before {
+    border-color: #a5b4fc;
+    background: #a5b4fc;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .xp-rail::after {
+        transform: scaleY(0);
+        /* Longhands on purpose: the CSS minifier would fold a shorthand plus
+           animation-timeline into one declaration that Chrome rejects. */
+        animation-name: xp-fill;
+        animation-duration: auto;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: view();
+        animation-range: entry 50% exit 50%;
+      }
+      .xp-rail > li::before {
+        border-color: var(--color-border-strong);
+        background: var(--color-bg-base);
+        /* Longhands on purpose: the CSS minifier would fold a shorthand plus
+           animation-timeline into one declaration that Chrome rejects. */
+        animation-name: xp-dot;
+        animation-duration: auto;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: view();
+        animation-range: cover 40% cover 50%;
+      }
+    }
+  }
+}
+@keyframes xp-fill {
+  to {
+    transform: scaleY(1);
+  }
+}
+@keyframes xp-dot {
+  to {
+    border-color: #a5b4fc;
+    background: #a5b4fc;
+    box-shadow: 0 0 16px rgba(165, 180, 252, 0.7);
+  }
+}

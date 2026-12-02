@@ -26,6 +26,7 @@ Personal portfolio of Francisco José Bas Guil (Fran). Static Astro site, Spanis
 - Names, in English: `phase/<n>-<topic>` for a phase (`phase/2-content`); `feat/…`, `fix/…`, `docs/…`, `chore/…` for anything smaller (`fix/month-format`).
 - A phase branch is merged into `develop` with a merge commit (`git merge --no-ff`, message `merge(phase <n>): …`) so each phase stays one block in the history. Smaller branches are fast-forwarded (`git merge --ff-only`).
 - Delete the branch after merging, locally and on the remote if it was pushed.
+- Exception: `phase/6-motion` (motion and the new hero scene) stays on the remote after merging, and the tag `v1-design` marks the site before phase 6, so the previous design can be restored (revert the single `merge(phase 6)` commit, or roll back in Cloudflare Pages).
 - `main` is fast-forwarded to `develop` only when Fran approves a phase. From phase 5 on, `main` is what is in production.
 - Branch and tag names are public while they exist on the remote: the pre-push hook checks them for forbidden terms too.
 - Commit author for this repository: Fran's GitHub noreply address (set in the local git config).

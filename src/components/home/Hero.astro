@@ -1,7 +1,8 @@
 ---
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import avatar from '../../assets/avatar/fran-pixel-art.png';
-import heroSceneSource from '../../assets/illustrations/hero-scene.svg?raw';
+import heroPhoto from '../../assets/illustrations/hero-scene-photo.png';
+import heroPhotoOverlay from '../../assets/illustrations/hero-scene-photo-overlay.svg?raw';
 import Icon from '../ui/Icon.astro';
 import type { CollectionEntry } from 'astro:content';
 import { sections, type Lang } from '../../i18n/routes';
@@ -19,24 +20,28 @@ const t = useTranslations(lang);
 // The three ideas share the platform colours, in this order: web, mobile, AI.
 const highlightColour = ['bg-editor-blue', 'bg-editor-green', 'bg-editor-purple'];
 
-// The scene is inlined, not an <img>: an animated SVG image is repainted whole
-// on every frame (~5 % of a core), while inline its animations are nearly free.
-// The content credential stays in the source file; the copy in the page drops it.
-const heroScene = heroSceneSource
-  .replace(/<metadata>[\s\S]*?<\/metadata>/, '')
-  .replace(' xmlns:c2pa="http://c2pa.org/manifest"', '')
-  .replace('<svg ', '<svg class="aspect-[5/4] h-auto w-full" ');
+// "full stack" gets the avatar's blue-to-purple gradient (phase 6a).
+const roleParts = site.role.split(/(full stack)/i);
+
+// The scene (phase 6d): a painted illustration made with ChatGPT, with an SVG overlay
+// aligned on top that brings it to life (code typing, lamp, dust, steam, LEDs, keys,
+// the screen's light on the person, stars). WebP, fetched only from lg: below lg the
+// <img> keeps a 1 × 1 placeholder. The overlay is inline, so its CSS animations are
+// nearly free (an animated SVG loaded as an image is repainted whole on every frame).
+const photo = await getImage({ src: heroPhoto, format: 'webp', quality: 80, widths: [560, 840, 1120], width: 1120 });
+const blank = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
 ---
 
 <section aria-labelledby="hero-title" class="bg-hero">
   <div
     class="container-site grid items-center gap-16 pt-12 pb-16 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:pt-28 lg:pb-32"
   >
-    <div>
+    <div class="hero-intro">
       <!-- Below lg there is no scene: the avatar goes above the name. -->
       <span class="hero-avatar hero-avatar-top">
         <Image src={avatar} alt={t('hero.avatarAlt')} widths={[192, 288]} sizes="96px" loading="lazy" />
       </span>
+      <p class="hero-eyebrow">{t('hero.eyebrow')}</p>
       <h1
         id="hero-title"
         class="text-[40px] leading-[1.1] font-extrabold tracking-[-0.025em] lg:text-[64px] lg:leading-[1.05] lg:tracking-[-0.03em]"
@@ -46,7 +51,7 @@ const heroScene = heroSceneSource
       <p
         class="mt-3 text-xl leading-[1.3] font-bold text-accent lg:mt-4 lg:text-[26px] lg:tracking-[-0.01em]"
       >
-        {site.role}
+        {roleParts.map((part) => (/^full stack$/i.test(part) ? <span class="text-gradient">{part}</span> : part))}
       </p>
       <p
         class="mt-5 max-w-[34em] text-lg font-medium text-text-secondary lg:mt-6 lg:text-xl"
@@ -94,26 +99,41 @@ const heroScene = heroSceneSource
       </div>
     </div>
 
-    <div class="hero-scene relative hidden lg:block">
-      <Fragment set:html={heroScene} />
-      <!-- From lg the avatar floats in the empty night sky, top right of the scene. -->
-      <span class="hero-avatar hero-avatar-sky">
-        <Image
-          src={avatar}
-          alt={t('hero.avatarAlt')}
-          widths={[192, 288, 384]}
-          sizes="(min-width: 80rem) 150px, 12vw"
-          loading="lazy"
-        />
-      </span>
+    <div class="hero-scene relative hidden lg:block" data-hero-scene>
+      <div class="hs-cam">
+        <div class="hs-tilt">
+          <div class="hs-rig" data-hs-rig>
+            <div class="hs-layer hs-photo" data-layer="photo">
+              <picture>
+                <source media="(min-width: 64rem)" srcset={photo.srcSet.attribute} sizes="(min-width: 80rem) 540px, 42vw" type="image/webp" />
+                <img src={blank} alt="" width="1402" height="1122" class="block h-auto w-full" />
+              </picture>
+              <Fragment set:html={heroPhotoOverlay} />
+            </div>
+            <!-- From lg the avatar floats in the empty night sky, top right, in front of the scene. -->
+            <div class="hs-layer hs-layer-avatar" data-layer="avatar">
+              <span class="hero-avatar hero-avatar-sky">
+                <Image
+                  src={avatar}
+                  alt={t('hero.avatarAlt')}
+                  widths={[192, 288, 384]}
+                  sizes="(min-width: 80rem) 150px, 12vw"
+                  loading="lazy"
+                />
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
 <style is:global>
   /*
-   * Hero scene animations (docs/design-system.md, "Ilustraciones y recursos").
-   * Global because the SVG comes in through set:html; every name has the hs- prefix.
+   * Hero scene (docs/design-system.md, "Ilustraciones y recursos"): the painted
+   * scene and its animated overlay. Global because the overlay comes in through
+   * set:html; every name has the hs- prefix.
    */
   .hs-glow {
     animation: hs-breathe 9s ease-in-out infinite;
@@ -121,22 +141,15 @@ const heroScene = heroSceneSource
   .hs-glow-phone {
     animation: hs-breathe 7s ease-in-out -3s infinite;
   }
+  .hs-rim {
+    animation: hs-rim 9s ease-in-out infinite;
+  }
   .hs-beam {
     animation: hs-beam 7s ease-in-out infinite;
   }
   .hs-bulb {
     animation: hs-bulb 7s ease-in-out infinite;
   }
-  .hs-bar {
-    transform-box: fill-box;
-    transform-origin: 50% 100%;
-    animation: hs-bar 6s ease-in-out infinite;
-  }
-  .hs-d1 { animation-delay: -0.7s; }
-  .hs-d2 { animation-delay: -1.4s; }
-  .hs-d3 { animation-delay: -2.1s; }
-  .hs-d4 { animation-delay: -2.8s; }
-  .hs-d5 { animation-delay: -3.5s; }
   .hs-led {
     animation: hs-pulse 3.2s ease-in-out infinite;
   }
@@ -148,12 +161,62 @@ const heroScene = heroSceneSource
     animation: hs-steam 3.2s ease-out infinite;
   }
   .hs-s2 { animation-delay: 1.6s; }
+  /* Code typing line by line, like the GitHub banner, with a blinking cursor. */
+  .hs-ln {
+    transform-box: fill-box;
+    transform-origin: left center;
+    animation: hs-type 14s ease-out infinite backwards;
+  }
+  .hs-l2 { animation-delay: 0.55s; }
+  .hs-l3 { animation-delay: 1.1s; }
+  .hs-l4 { animation-delay: 1.65s; }
+  .hs-l5 { animation-delay: 2.2s; }
   .hs-cursor {
     animation: hs-blink 1.1s steps(1) infinite;
+  }
+  /* Keys lighting up under the hands, out of step, as if typing. */
+  .hs-key {
+    opacity: 0;
+    animation: hs-key 1.9s steps(1) infinite;
+  }
+  .hs-k2 { animation-delay: -0.4s; }
+  .hs-k3 { animation-delay: -0.8s; }
+  .hs-k4 { animation-delay: -1.2s; }
+  .hs-k5 { animation-delay: -1.55s; }
+  /* Dust drifting in the lamp beam; stars twinkling in the sky. */
+  .hs-mote {
+    opacity: 0;
+    animation: hs-drift 7s ease-in-out infinite;
+  }
+  .hs-m2 { animation-delay: -1.2s; }
+  .hs-m3 { animation-delay: -2.4s; }
+  .hs-m4 { animation-delay: -3.6s; }
+  .hs-m5 { animation-delay: -4.8s; }
+  .hs-m6 { animation-delay: -6s; }
+  .hs-star {
+    opacity: 0.3;
+    animation: hs-twinkle 3.6s ease-in-out infinite;
+  }
+  .hs-t2 { animation-delay: -0.9s; }
+  .hs-t3 { animation-delay: -1.8s; }
+  .hs-t4 { animation-delay: -2.7s; }
+  /* Light effects add to the painting instead of covering it. */
+  .hs-overlay :is(.hs-glow, .hs-glow-phone, .hs-rim, .hs-bulb, .hs-beam, .hs-led, .hs-led-r, .hs-key, .hs-mote, .hs-star) {
+    mix-blend-mode: screen;
+  }
+  @keyframes hs-type {
+    0% { transform: scaleX(0); }
+    4% { transform: scaleX(1); }
+    84% { opacity: 1; }
+    94%, 100% { opacity: 0; transform: scaleX(1); }
   }
   @keyframes hs-breathe {
     0%, 100% { opacity: 0.42; }
     50% { opacity: 0.26; }
+  }
+  @keyframes hs-rim {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.55; }
   }
   @keyframes hs-beam {
     0%, 100% { opacity: 1; }
@@ -162,10 +225,6 @@ const heroScene = heroSceneSource
   @keyframes hs-bulb {
     0%, 100% { opacity: 1; }
     50% { opacity: 0.82; }
-  }
-  @keyframes hs-bar {
-    0%, 100% { transform: scaleY(1); }
-    50% { transform: scaleY(0.7); }
   }
   @keyframes hs-pulse {
     0%, 100% { opacity: 0.9; }
@@ -179,6 +238,20 @@ const heroScene = heroSceneSource
   @keyframes hs-blink {
     50% { opacity: 0; }
   }
+  @keyframes hs-key {
+    0% { opacity: 0.9; }
+    12% { opacity: 0; }
+  }
+  @keyframes hs-drift {
+    0% { opacity: 0; translate: 0 0; }
+    30% { opacity: 0.85; }
+    100% { opacity: 0; translate: -7px -11px; }
+  }
+  @keyframes hs-twinkle {
+    0%, 100% { opacity: 0.25; }
+    50% { opacity: 1; }
+  }
+
   /*
    * Avatar: gradient ring in the site's blue and purple, a dark rim and a glow
    * like the screen's. Lazy on purpose: each copy is hidden on the other side
@@ -213,22 +286,124 @@ const heroScene = heroSceneSource
     position: absolute;
     top: 6%;
     right: 3%;
-    width: 27%;
+    width: 25%;
     animation: hs-float 6s ease-in-out infinite;
   }
   @keyframes hs-float {
     0%, 100% { transform: translateY(0); }
     50% { transform: translateY(-8px); }
   }
+
+  /*
+   * Depth: the scene and the avatar sit at different depths inside a perspective
+   * camera (P = 1400px); each is scaled by (P - z) / P so the resting picture is
+   * unchanged. The pointer turns the rig 3–4° (--hs-rx / --hs-ry, set from JS
+   * through the CSSOM); scrolling the hero away tilts it back (scroll-driven).
+   */
+  .hs-cam {
+    perspective: 1400px;
+    perspective-origin: 50% 45%;
+  }
+  .hs-tilt,
+  .hs-rig {
+    transform-style: preserve-3d;
+  }
+  .hs-rig {
+    position: relative;
+    aspect-ratio: 5 / 4;
+    transform: rotateX(var(--hs-rx, 0deg)) rotateY(var(--hs-ry, 0deg));
+    transition: transform 900ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .hs-layer {
+    position: absolute;
+    inset: 0;
+    transform: translateZ(var(--hs-z, 0px)) scale(var(--hs-s, 1));
+  }
+  .hs-photo {
+    --hs-z: -20px;
+    --hs-s: 1.0143;
+    /* Soft edges, so the scene melts into the page instead of sitting in a frame. */
+    mask-image:
+      linear-gradient(90deg, transparent 0%, #000 9%, #000 91%, transparent 100%),
+      linear-gradient(180deg, transparent 0%, #000 8%, #000 90%, transparent 100%);
+    mask-composite: intersect;
+  }
+  .hs-overlay {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .hs-layer-avatar { --hs-z: 70px; --hs-s: 0.9500; pointer-events: none; }
+  .hs-layer-avatar .hero-avatar { pointer-events: auto; }
+
+  @supports (animation-timeline: view()) {
+    .hs-tilt {
+      /* Longhands on purpose: the CSS minifier would fold a shorthand plus
+         animation-timeline into one declaration that Chrome rejects. */
+      animation-name: hs-recede;
+      animation-duration: auto;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+    @keyframes hs-recede {
+      to { transform: translateY(6%) rotateX(14deg) scale(0.92); opacity: 0.55; }
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .hero-scene * {
       animation: none !important;
     }
+    .hs-rig {
+      transform: none;
+      transition: none;
+    }
     .hero-avatar-sky {
       animation: none;
     }
-    .hero-scene .hs-steam {
+    .hero-scene :is(.hs-steam, .hs-key) {
       opacity: 0.3;
+    }
+    .hero-scene .hs-mote {
+      opacity: 0.5;
     }
   }
 </style>
+
+<script>
+  // The scene turns 3–4° towards the pointer (mouse only, never with reduced
+  // motion). Styles go through the CSSOM, so the strict CSP (no inline styles)
+  // is respected.
+  const scene = document.querySelector<HTMLElement>('[data-hero-scene]');
+  const rig = scene?.querySelector<HTMLElement>('[data-hs-rig]');
+  const canTilt =
+    matchMedia('(hover: hover) and (pointer: fine)').matches &&
+    !matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (scene && rig && canTilt) {
+    const MAX_X = 3; // degrees, up/down
+    const MAX_Y = 4; // degrees, left/right
+    let frame = 0;
+    let target = { x: 0, y: 0 };
+    const apply = () => {
+      frame = 0;
+      rig.style.setProperty('--hs-rx', `${(-target.y * MAX_X).toFixed(2)}deg`);
+      rig.style.setProperty('--hs-ry', `${(target.x * MAX_Y).toFixed(2)}deg`);
+    };
+    const section = scene.closest('section') ?? document.body;
+    section.addEventListener('pointermove', (event) => {
+      const box = scene.getBoundingClientRect();
+      const nx = (event.clientX - (box.left + box.width / 2)) / (window.innerWidth / 2);
+      const ny = (event.clientY - (box.top + box.height / 2)) / (window.innerHeight / 2);
+      target = { x: Math.max(-1, Math.min(1, nx)), y: Math.max(-1, Math.min(1, ny)) };
+      if (!frame) frame = requestAnimationFrame(apply);
+    });
+    section.addEventListener('pointerleave', () => {
+      target = { x: 0, y: 0 };
+      if (!frame) frame = requestAnimationFrame(apply);
+    });
+  }
+</script>
