@@ -9,10 +9,11 @@ Personal portfolio of Francisco José Bas Guil, full stack Software Developer (L
 - Bilingual (es / en) with translated URLs, `hreflang` pairs and a sitemap that links each page to its translation.
 - Content separated from code: every text lives in schema-validated Markdown and YAML; adding a project is two files.
 - Screenshot gallery with a desktop / mobile and dark / light switch built with radio buttons and `:has()`, no JavaScript.
-- Almost no JavaScript: only the mobile menu, the copy-email button and the form's sending state, all as progressive enhancement, plus the visit statistics script.
+- Motion without a framework: page transitions where a project card's cover and title fly into the project page (cross-document view transitions), sections that rise in and a pinned project showcase driven by scroll (scroll-driven CSS animations), an animated hero scene and a lamp-like light that follows the mouse. All of it is progressive enhancement and stops with reduced motion.
+- Little JavaScript, all as progressive enhancement: the mobile menu, the copy-email button, the form's sending state, the cursor light, the count-up figures, the hero tilt and the view-transition names, plus the visit statistics script.
 - Strict Content-Security-Policy with no `'unsafe-inline'`.
 - Accessible (WCAG AA): keyboard navigation, visible focus, reduced motion, 44 px touch targets.
-- Lighthouse (mobile): 100 in performance, accessibility, best practices and SEO.
+- Lighthouse (mobile and desktop): 100 in performance, accessibility, best practices and SEO.
 - Content checks before every build: translation parity, image paths, text lengths and a private list of terms that must never be published (also checked on every push by a git hook).
 
 ## Stack
@@ -45,7 +46,8 @@ npm run dev
 | `npm run build` | Content checks, then the static build in `dist/` |
 | `npm run preview` | Serves the build locally |
 | `npm run check:content` | Content checks only |
-| `npm test` | Tests for the content checker |
+| `npm test` | Tests for the content checker and the contact form handler |
+| `npx wrangler pages dev dist` | Serves the build like Cloudflare Pages (headers, root redirect, Functions) |
 
 ## Editing content
 
