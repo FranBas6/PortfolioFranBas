@@ -23,12 +23,10 @@
     "@astrojs/sitemap": "^3.7.4",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.4.10",
-    "tailwindcss": "^4.3.5",
-    "three": "0.187.0"
+    "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
-    "@types/three": "0.187.0",
     "typescript": "^6.0.3",
     "yaml": "^2.9.1"
   }

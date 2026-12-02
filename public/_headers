@@ -31,7 +31,3 @@
 # The CVs are replaced under the same name, so keep them fresh.
 /cv/*
   Cache-Control: public, max-age=3600, must-revalidate
-
-# 3D models carry their version in the file name: a new version is a new file.
-/models/*
-  Cache-Control: public, max-age=31536000, immutable
