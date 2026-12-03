@@ -632,3 +632,8 @@ Ideas para más adelante: logo de cada proyecto en su tarjeta y en su página; e
 - **6b aprobada:** luz de cursor tipo flexo, versión solo halo y algo más pequeña; se descarta la variante con aro.
 - **6c aprobada:** proyectos fijos al hacer scroll con la portada en perspectiva, línea de progreso en experiencia y cifras animadas. Se corrige además un fallo que desactivaba en Chrome todas las animaciones ligadas al scroll (incluidas las de la 6a).
 - **6d aprobada (escena de la presentación):** se probaron una escena en 3D con Three.js (habitación modelada; después con un personaje CC0) y dos rediseños en SVG con Claude Design. Se descartaron: el 3D resultaba antinatural y los SVG no daban el realismo buscado. Se queda una **ilustración pintada hecha con ChatGPT**, servida en WebP solo en escritorio, con una **capa SVG animada encima** (código escribiéndose, luz de la pantalla sobre la persona, teclas que se encienden, flexo con polvo, vapor, LED y estrellas) y un ligero giro hacia el ratón. La persona no se mueve, porque forma parte de la imagen. Se retiran el prototipo de Three.js, el modelo 3D y la dependencia.
+
+### 2026-12-03 · YourFavs en Cloudflare y con dominio propio
+
+- YourFavs se ha mudado de Netlify a Cloudflare Workers con dominio propio: su demo pasa a `https://yourfavs.app`, y en su stack «Netlify Functions» y «Netlify» se sustituyen por «Cloudflare Workers» y «Workers KV».
+- En Habilidades, «Netlify» y «Netlify Functions» salen de la lista (ya no aparecen en ningún proyecto ni en la experiencia) y entran «Cloudflare Workers» y «Workers KV».

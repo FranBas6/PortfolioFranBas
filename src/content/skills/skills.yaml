@@ -12,7 +12,8 @@
     - { id: odoo, name: Odoo }
     - { id: deno, name: Deno }
     - { id: edge-functions, name: Supabase Edge Functions }
-    - { id: netlify-functions, name: Netlify Functions }
+    - { id: cloudflare-workers, name: Cloudflare Workers }
+    - { id: workers-kv, name: Workers KV }
     - { id: tmdb-api, name: TMDB API }
 
 - id: frontend
@@ -66,4 +67,3 @@
     - { id: git, name: Git }
     - { id: github, name: GitHub }
     - { id: docker, name: Docker }
-    - { id: netlify, name: Netlify }
