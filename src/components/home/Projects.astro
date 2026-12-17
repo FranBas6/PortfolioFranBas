@@ -17,7 +17,7 @@ const t = useTranslations(lang);
 <section id={sections.projects[lang]} aria-labelledby="projects-title" class="py-16 lg:py-24">
   <div class="container-site">
     <h2 id="projects-title" class="section-title">{t('projects.title')}</h2>
-    <!-- Below lg: cards. From lg: the pinned showcase (phase 6c). -->
+    <!-- Below lg: cards. From lg: one wide row per project (ProjectShowcase). -->
     <ul class="mt-8 grid gap-6 md:grid-cols-2 lg:hidden">
       {
         projects.map((project, index) => (

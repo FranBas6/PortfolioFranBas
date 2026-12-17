@@ -9,7 +9,7 @@ Personal portfolio of Francisco José Bas Guil, full stack Software Developer (L
 - Bilingual (es / en) with translated URLs, `hreflang` pairs and a sitemap that links each page to its translation.
 - Content separated from code: every text lives in schema-validated Markdown and YAML; adding a project is two files.
 - Screenshot gallery with a desktop / mobile and dark / light switch built with radio buttons and `:has()`, no JavaScript.
-- Motion without a framework: page transitions where a project card's cover and title fly into the project page (cross-document view transitions), sections that rise in and a pinned project showcase driven by scroll (scroll-driven CSS animations), an animated hero scene and a lamp-like light that follows the mouse. All of it is progressive enhancement and stops with reduced motion.
+- Motion without a framework: page transitions where a project card's cover and title fly into the project page (cross-document view transitions), sections and project covers that rise and turn into place as you scroll (scroll-driven CSS animations), an animated hero scene and a lamp-like light that follows the mouse. All of it is progressive enhancement and stops with reduced motion.
 - Little JavaScript, all as progressive enhancement: the mobile menu, the copy-email button, the form's sending state, the cursor light, the count-up figures, the hero tilt and the view-transition names, plus the visit statistics script.
 - Strict Content-Security-Policy with no `'unsafe-inline'`.
 - Accessible (WCAG AA): keyboard navigation, visible focus, reduced motion, 44 px touch targets.

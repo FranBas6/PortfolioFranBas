@@ -637,3 +637,7 @@ Ideas para más adelante: logo de cada proyecto en su tarjeta y en su página; e
 
 - YourFavs se ha mudado de Netlify a Cloudflare Workers con dominio propio: su demo pasa a `https://yourfavs.app`, y en su stack «Netlify Functions» y «Netlify» se sustituyen por «Cloudflare Workers» y «Workers KV».
 - En Habilidades, «Netlify» y «Netlify Functions» salen de la lista (ya no aparecen en ningún proyecto ni en la experiencia) y entran «Cloudflare Workers» y «Workers KV».
+
+### 2026-12-17 · Proyectos sin panel fijo
+
+- El panel fijo al hacer scroll de la fase 6c daba a cada proyecto 1,75 veces el alto de la ventana: en ventanas altas dejaba huecos enormes y proyectos a medio aparecer. Se retira: cada proyecto ocupa lo que mide su contenido y conserva la entrada en perspectiva. Comprobado entre 700 y 3600 px de alto.

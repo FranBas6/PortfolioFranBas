@@ -1,13 +1,13 @@
 ---
 /*
- * Phase 6c: projects as a pinned scroll story, from lg up (below lg the cards
- * in Projects.astro are shown instead; each version is display:none on the
- * other side, so screen readers and lazy images only see one).
+ * Projects from lg up (below lg the cards in Projects.astro are shown instead;
+ * each version is display:none on the other side, so screen readers and lazy
+ * images only see one).
  *
- * Each project gets a tall step with a sticky panel. While the step scrolls,
- * its cover turns from a tilted perspective to flat and the text rises in
- * (scroll-driven CSS). Without support, or with reduced motion, the steps are
- * ordinary blocks and nothing moves.
+ * One row per project, as tall as its content: never tie its height to the
+ * viewport, or tall windows show huge gaps. While a row enters the screen its
+ * cover turns from a slight tilt to flat and the text rises in (scroll-driven
+ * CSS); it is always finished by the time the whole row is visible.
  */
 import { Image } from 'astro:assets';
 import Icon from '../ui/Icon.astro';
@@ -25,7 +25,7 @@ const t = useTranslations(lang);
 const pad = (n: number) => String(n).padStart(2, '0');
 ---
 
-<div class="showcase hidden lg:block">
+<div class="showcase mt-14 hidden lg:block">
   {
     projects.map((project, index) => {
       const data = project.data;
@@ -33,7 +33,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
       const metric = data.metrics?.[0];
       return (
         <article class="showcase-step" aria-labelledby={`showcase-${data.slug}`}>
-          <div class="showcase-sticky">
+          <div class="showcase-row">
             <span class="showcase-num" aria-hidden="true">
               {pad(index + 1)}
             </span>
@@ -115,13 +115,6 @@ const pad = (n: number) => String(n).padStart(2, '0');
                 />
               </a>
             </div>
-            <ol class="showcase-progress" aria-hidden="true">
-              {projects.map((other, i) => (
-                <li class:list={[i === index && 'is-current']}>
-                  <span>{pad(i + 1)}</span> {other.data.title}
-                </li>
-              ))}
-            </ol>
           </div>
         </article>
       );
@@ -130,13 +123,12 @@ const pad = (n: number) => String(n).padStart(2, '0');
 </div>
 
 <style>
-  .showcase-sticky {
+  .showcase-row {
     position: relative;
     display: grid;
     grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
     align-items: center;
     gap: 56px;
-    padding-block: 48px 72px;
   }
   .showcase-num {
     position: absolute;
@@ -168,62 +160,34 @@ const pad = (n: number) => String(n).padStart(2, '0');
       0 0 0 1px rgba(255, 255, 255, 0.02);
     transform-origin: 30% 50%;
   }
-  .showcase-progress {
-    position: absolute;
-    bottom: 20px;
-    left: 0;
-    display: flex;
-    gap: 28px;
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--color-text-muted);
-  }
-  .showcase-progress li {
-    padding-top: 10px;
-    border-top: 2px solid var(--color-border);
-    min-width: 160px;
-  }
-  .showcase-progress li.is-current {
-    color: var(--color-text);
-    border-image: linear-gradient(90deg, #82aaff, #c792ea) 1;
-  }
-  .showcase-progress span {
-    margin-right: 6px;
-    color: var(--color-accent);
+  .showcase-step + .showcase-step {
+    margin-top: 112px;
   }
 
-  /* The pinned story, only where scroll-driven animations exist and motion is welcome. */
+  /* Entrance, only where scroll-driven animations exist and motion is welcome. */
   @media (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: view()) {
       .showcase-step {
-        height: 175vh;
         view-timeline-name: --step;
       }
-      .showcase-sticky {
-        position: sticky;
-        top: 72px;
-        min-height: calc(100vh - 72px);
-      }
-      .showcase-frame {
-        /* Longhands on purpose: the CSS minifier would fold a shorthand plus
-           animation-timeline into one declaration that Chrome rejects. */
-        animation-name: showcase-tilt;
+      /* Longhands on purpose: the CSS minifier would fold a shorthand plus
+         animation-timeline into one declaration that Chrome rejects. */
+      .showcase-frame,
+      .showcase-text,
+      .showcase-num {
         animation-duration: auto;
         animation-timing-function: linear;
         animation-fill-mode: both;
         animation-timeline: --step;
-        animation-range: entry 10% contain 35%;
+      }
+      .showcase-frame {
+        animation-name: showcase-tilt;
+        animation-range: entry 0% entry 90%;
       }
       .showcase-text,
       .showcase-num {
-        /* Longhands on purpose: the CSS minifier would fold a shorthand plus
-           animation-timeline into one declaration that Chrome rejects. */
         animation-name: showcase-rise;
-        animation-duration: auto;
-        animation-timing-function: linear;
-        animation-fill-mode: both;
-        animation-timeline: --step;
-        animation-range: entry 20% contain 25%;
+        animation-range: entry 0% entry 70%;
       }
       @keyframes showcase-tilt {
         from {
