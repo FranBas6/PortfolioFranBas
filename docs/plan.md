@@ -641,3 +641,7 @@ Ideas para más adelante: logo de cada proyecto en su tarjeta y en su página; e
 ### 2026-12-17 · Proyectos sin panel fijo
 
 - El panel fijo al hacer scroll de la fase 6c daba a cada proyecto 1,75 veces el alto de la ventana: en ventanas altas dejaba huecos enormes y proyectos a medio aparecer. Se retira: cada proyecto ocupa lo que mide su contenido y conserva la entrada en perspectiva. Comprobado entre 700 y 3600 px de alto.
+
+### 2026-12-22 · Nueva escena en la presentación
+
+- La ilustración pintada de la presentación se sustituye por la habitación en pixel art del banner del perfil de GitHub (con la perra), con las mismas animaciones y sin las estadísticas de GitHub. Desde pantallas grandes, en la columna derecha como antes; en móvil, primero el texto y la escena al final. Se descartó la escena como banda a todo lo ancho por darle demasiado protagonismo.

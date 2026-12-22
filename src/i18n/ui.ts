@@ -30,6 +30,7 @@ const es = {
   'hero.downloadCv': 'Descargar CV',
   'hero.mainStack': 'Stack principal',
   'hero.avatarAlt': 'Avatar de Fran en pixel art',
+  'hero.sceneAlt': 'Ilustración pixel art: Fran programa de noche en su escritorio, con su border collie tumbada al lado.',
   'hero.eyebrow': 'Hola, soy',
 
   'projects.title': 'Proyectos',
@@ -136,6 +137,7 @@ const en = {
   'hero.downloadCv': 'Download CV',
   'hero.mainStack': 'Main stack',
   'hero.avatarAlt': 'Fran’s pixel art avatar',
+  'hero.sceneAlt': 'Pixel art illustration: Fran codes at night at the desk, with a border collie lying beside the chair.',
   'hero.eyebrow': 'Hi, I’m',
 
   'projects.title': 'Projects',
